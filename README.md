@@ -1,6 +1,6 @@
 # House Listing Gallery
 
-A static gallery and map of houses for sale around Jakarta and Bekasi, collected while house hunting in late 2026. It brings together four sources in one page: Threads posts, a personal shortlist, rumah123 listings, and a one-off Pinhome snapshot, each with photos, price, size, and location.
+A static gallery and map of houses for sale around Jakarta and Bekasi, collected while house hunting in late 2026. It brings together four sources in one page: Threads posts, a personal shortlist, rumah123 listings, and Pinhome snapshots taken on request, each with photos, price, size, and location.
 
 Live site: https://hudiyaresa.github.io/house-listing-gallery/
 
@@ -32,7 +32,7 @@ Live site: https://hudiyaresa.github.io/house-listing-gallery/
 | Threads | Listing posts plus offers left as replies under "looking for a house" threads | up to Rp 860M |
 | Shortlist | Houses noted during the search (seller ads and links only, private chat removed) | up to Rp 860M, plus a few above |
 | rumah123 | Listings from a daily rumah123 scraper, re-checked one by one so removed listings and auctions are left out, repeat postings merged | up to Rp 860M |
-| Pinhome | One snapshot of listings posted or updated between 15 and 22 November 2026. It is not refreshed | up to Rp 860M |
+| Pinhome | Snapshots of listings posted or updated 15 to 22 November and 22 to 29 November 2026. Older ones are kept and not re-checked | up to Rp 860M |
 
 ## How the data was built
 
