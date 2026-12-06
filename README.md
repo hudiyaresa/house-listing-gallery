@@ -32,7 +32,7 @@ Live site: https://hudiyaresa.github.io/house-listing-gallery/
 | Threads | Listing posts plus offers left as replies under "looking for a house" threads | up to Rp 860M |
 | Shortlist | Houses noted during the search (seller ads and links only, private chat removed) | up to Rp 860M, plus a few above |
 | rumah123 | Listings from a daily rumah123 scraper, re-checked one by one so removed listings and auctions are left out, repeat postings merged | up to Rp 860M |
-| Pinhome | Snapshots of listings posted or updated 15 to 22 November and 22 to 29 November 2026. Older ones are kept and not re-checked | up to Rp 860M |
+| Pinhome | Snapshots of listings posted or updated 15 to 22 November, 22 to 29 November, and 29 November to 6 December 2026. Older ones are kept and not re-checked | up to Rp 860M |
 
 ## How the data was built
 
@@ -57,6 +57,8 @@ Only some rumah123 listings carry a precise seller pin. Pinhome pins are always 
 4. The city centre, as a last resort
 
 Some agents post one house under several districts so it shows up in more searches, for example a house in Depok listed under Kuningan or Mampang in South Jakarta. So the listing text is checked too: the "Lokasi" or "Alamat" line in the description and "di <area>" in the title. Distance hints such as "near the Jatiasih toll gate" or "5 minutes to Depok station" are ignored. If none of those places matches the ad's location and the first one is more than 3 km away (5 km when the seller set a precise pin), the place from the text is used, and the card notes what the ad said.
+
+The automatic check misses some of these, for example when the ad's district is also mentioned somewhere in the text. Listings read by hand are corrected from a list kept with the gallery script, and Pinhome listings get the same treatment, since the agent's area there can be just as wrong. As of 6 December 2026 that covers about 130 rumah123 and 27 Pinhome listings. Repeated text from an agent who reposts the same house is matched too, so new reposts land in the right place.
 
 Estimated pins get a small fixed offset so houses in the same area do not sit on top of each other. The popup always says how the location was found.
 
@@ -86,4 +88,4 @@ Then go to http://localhost:8000. The map tiles and rumah123 photos need an inte
 - Listing text is shown as posted, in Indonesian.
 - Prices and sizes come from the posts and were not verified with sellers.
 - Photos belong to the people who posted them.
-- This is a snapshot from November 2026. Listings may have sold since then.
+- This is a snapshot from November and December 2026. Listings may have sold since then.
