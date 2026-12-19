@@ -1,6 +1,6 @@
 # House Listing Gallery
 
-A static gallery and map of houses for sale around Jakarta and Bekasi, collected while house hunting in late 2026. It brings together four sources in one page: Threads posts, a personal shortlist, rumah123 listings, and Pinhome snapshots taken on request, each with photos, price, size, and location.
+A static gallery and map of houses for sale around Jakarta and Bekasi, collected while house hunting in late 2026. It brings together five sources in one page: Threads posts, a personal shortlist, rumah123 listings, and Pinhome and Facebook Marketplace snapshots taken on request, each with photos, price, size, and location.
 
 Live site: https://hudiyaresa.github.io/house-listing-gallery/
 
@@ -33,7 +33,8 @@ Live site: https://hudiyaresa.github.io/house-listing-gallery/
 | Threads | Listing posts plus offers left as replies under "looking for a house" threads | up to Rp 860M |
 | Shortlist | Houses noted during the search (seller ads and links only, private chat removed) | up to Rp 860M, plus a few above |
 | rumah123 | Listings from a daily rumah123 scraper, re-checked one by one so removed listings and auctions are left out, repeat postings merged | up to Rp 860M |
-| Pinhome | Snapshots of listings posted or updated 15 to 22 November, 22 to 29 November, 29 November to 6 December, and 6 to 17 December 2026. Older ones are kept and not re-checked | up to Rp 860M |
+| Pinhome | Snapshots of listings posted or updated 15 to 22 November, 22 to 29 November, 29 November to 6 December, 6 to 17 December, and 17 to 19 December 2026. Older ones are kept and not re-checked | up to Rp 860M |
+| Facebook | Marketplace snapshots from 19 and 20 December 2026, searched with keywords around East Jakarta (TMII, Tamini, Cipayung, Lubang Buaya, Kramat Jati, and so on) within 30 km of Jakarta, listed in the last 60 days | Rp 100M to 860M |
 
 ## How the data was built
 
@@ -47,11 +48,12 @@ The collection scripts are not in this repo because they run against my own acco
 6. **rumah123**: listings up to Rp 860M were opened one by one (1.5 s apart) for the full description, photos, and seller pin. A 404 means the listing was removed, and it is dropped. Photos load straight from the rumah123 CDN.
 7. **Pinhome**: search pages sorted by last update were read back to 7 days (plain HTML only, as the site's robots.txt asks), then each listing page in Jakarta, Bekasi, and Depok for its pin, description, and specs. Agent contact details on those pages were not kept. Agent pins are shown as estimates, because three of the ten I checked were 2 km or more off. Photos load from the Pinhome CDN.
 8. **Repeat postings**: two rumah123 listings count as the same house when the agent, price, land size, and building size all match and the photos or text match too, or when they share a near-identical photo (64-bit dHash, at most 6 bits apart) with the same land size and a price within 10%. A photo shared by listings of many different sizes is treated as an agent logo or brochure and ignored. The card keeps the posting with the most photos.
-9. **Page**: one static `index.html` with the data embedded, [Leaflet](https://leafletjs.com/) with markercluster for the map, and Esri basemaps.
+9. **Facebook Marketplace**: the search results for 18 keywords were read from the page's own JSON, filtered to houses for sale (no rentals, land, or shops), and each listing was opened once for the description, photos, and map point. Sellers often repost the same house, so postings with the same seller, title, and price, or the same seller, price, land size, and building size, are one card. So are ads from different agents that share the price and the same opening text, since agents often copy one developer template. The note says how many times the house was posted. Seller names are not kept. Facebook photo links expire, so up to three photos per house are stored here.
+10. **Page**: one static `index.html` with the data embedded, [Leaflet](https://leafletjs.com/) with markercluster for the map, and Esri basemaps.
 
 ## Location estimates
 
-Only some rumah123 listings carry a precise seller pin. Pinhome pins are always treated as estimates. For everything else, the pin is an estimate, in this order:
+Only some rumah123 listings carry a precise seller pin. Pinhome pins are always treated as estimates. Facebook Marketplace rounds its map point to roughly 500 m and it can be the seller's location, so those pins are estimates too: when the listing names an area more than 3 km from the point, the area's centre is used instead. For everything else, the pin is an estimate, in this order:
 
 1. The centre of the kelurahan, computed as the median of thousands of rumah123 pins in that area
 2. A short hand-made list of areas that rumah123 rarely covers (Condet, Kranji, Kalisari, and so on)
